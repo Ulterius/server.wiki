@@ -10,7 +10,8 @@ API Request are made over websockets, when structing your socket message be sure
 function sendCommand() {
     var packet = {
         action: 'requestprocessinformation',
-        apiKey: 'nbyOt83S6VTKWVwhaO4tF3GsbGavTQFz6Qi'
+        apiKey: 'nbyOt83S6VTKWVwhaO4tF3GsbGavTQFz6Qi',
+        syncKey: "anything" //will be returned exactly as sent, for request/response linking if you're into that
     }
     try {
         socket.send(JSON.stringify(packet));
@@ -27,8 +28,8 @@ function sendCommand() {
     var packet = {
         endpoint: 'startprocess',
         apiKey: 'nbyOt83S6VTKWVwhaO4tF3GsbGavTQFz6Qi',
-        args: 'explorer.exe' //or an array for multiple arguments,
-        syncKey: "anything" //will be returned exactly as sent, for request/response linking if you're into that
+        args: 'explorer.exe', //or an array for multiple arguments,
+        syncKey: "anything"
 
     }
     try {
