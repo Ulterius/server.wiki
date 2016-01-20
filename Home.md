@@ -20,14 +20,15 @@ function sendCommand() {
 }
 ```
 
-Of course some API request require arguments, which can be sent as suck
+Of course some API request require arguments, which can be sent as such
 
 ```javascript
 function sendCommand() {
     var packet = {
-        action: 'startprocess',
+        endpoint: 'startprocess',
         apiKey: 'nbyOt83S6VTKWVwhaO4tF3GsbGavTQFz6Qi',
-        args: 'explorer.exe'
+        args: 'explorer.exe' //or an array for multiple arguments,
+        syncKey: "anything" //will be returned exactly as sent, for request/response linking if you're into that
 
     }
     try {
