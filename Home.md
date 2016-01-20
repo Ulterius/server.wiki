@@ -9,7 +9,7 @@ API Request are made over websockets, when structing your socket message be sure
 ```javascript
 function sendCommand() {
     var packet = {
-        action: 'requestprocessinformation',
+        endpoint: 'requestprocessinformation',
         apiKey: 'nbyOt83S6VTKWVwhaO4tF3GsbGavTQFz6Qi',
         syncKey: "anything" //will be returned exactly as sent, for request/response linking if you're into that
     }
