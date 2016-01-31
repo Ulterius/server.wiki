@@ -81,7 +81,7 @@ windowTitle, base64Data
 
 ```typescript
 interface UserInfo {
-    avatar: string,
+    avatar: string, //base64 string of user profile image, 512x512
     username: string
 }
 ```
@@ -97,7 +97,7 @@ interface UserInfo {
 ```json
 {
   "validLogin": true,
-  "message": "Login was successfull"
+  "message": "Login was successful"
 }
 ```
 
