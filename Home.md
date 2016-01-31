@@ -235,6 +235,26 @@ declare interface TaskInfo {
 
 **Usage:** This will return all available data on your CPU. 
 **Required Fields:** key
+```typescript
+interface CpuInfo {
+    cpuName: string,
+    id: string,
+    socket: string,
+    description: string,
+    addressWidth: number,
+    dataWidth: number,
+    speedMhz: number,
+    busSpeedMhz: number,
+    l2Cache: number,
+    l3Cache: number,
+    cores: number,
+    threads: number,
+    architecture: string,
+    currentClockSpeed: number, //in mhz
+    currentVoltage: number
+}
+```
+
 
 ```json
 {"cpuName":"Intel® Core™ i5-4690K CPU @ 3.50GHz","id":"BFEBFBFF000306C3","socket":"SOCKET 0","description":"Intel64 Family 6 Model 60 Stepping 3","addressWidth":64,"dataWidth":64,"speedMhz":3501,"busSpeedMhz":100,"l2Cache":1048576,"l3Cache":6291456,"cores":4,"threads":4,"architecture":"x64"}
