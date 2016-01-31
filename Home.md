@@ -6,43 +6,30 @@ The Ulterius API is made to be as simple to use as possible, this software is in
 
 API Request are made over websockets, when structing your socket message be sure your request looks similar to this
 
-```javascript
-function sendCommand() {
-    var packet = {
-        endpoint: 'requestprocessinformation',
-        apiKey: 'nbyOt83S6VTKWVwhaO4tF3GsbGavTQFz6Qi',
-        syncKey: "anything" //will be returned exactly as sent, for request/response linking if you're into that
+some API request require arguments, and `args` must be an array of any data type.
+
+```typescript
+function sendCommand(sock: WebSocket, action, args?) {
+    var packet: any = {
+        endpoint: action,
+        apiKey: config.key,
+        syncKey: "anything" //will be returned exactly as sent, for request/response pairing
+    }
+    if (args) {
+        if (args instanceof Array) {
+            packet.args = args
+        }
+        else {
+            packet.args = [args]
+        }
     }
     try {
-        socket.send(JSON.stringify(packet));
+        sock.send(JSON.stringify(packet));
     } catch (exception) {
         console.log(exception);
     }
 }
 ```
-
-Of course some API request require arguments, which can be sent as such
-
-`args` is an array of any data type.
-
-```javascript
-function sendCommand() {
-    var packet = {
-        endpoint: 'startprocess',
-        apiKey: 'nbyOt83S6VTKWVwhaO4tF3GsbGavTQFz6Qi',
-        args: ['explorer.exe'], //or an array for multiple arguments,
-        syncKey: "anything"
-
-    }
-    try {
-        socket.send(JSON.stringify(packet));
-    } catch (exception) {
-        console.log(exception);
-    }
-}
-```
-
-
 ## API Keys
 API keys are mandatory for Ulterius due to the fact it provides access to remote machines.
 
