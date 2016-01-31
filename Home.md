@@ -290,6 +290,18 @@ interface SystemInfo {
     }
 }
 
+interface DriveInfo {
+    Name: string,
+    TotalSize: number,
+    FreeSpace: number,
+    IsReady: boolean,
+    VolumeLabel: string,
+    DriveFormat: string,
+    DriveType: string,
+    RootDirectory: string,
+    Model: string
+}
+
 interface NetInterfaceInfo {
     Id: string,
     Name: string,
@@ -300,6 +312,8 @@ interface NetInterfaceInfo {
     IsReceiveOnly: boolean,
     SupportsMulticast: boolean
 }
+
+
 ```
 
 ```json
