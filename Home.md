@@ -90,6 +90,13 @@ windowTitle, base64Data
 **Usage:** Returns data from the windows machine such as the Username and avatar.
 **Required Fields:** key 
 
+```typescript
+interface UserInfo {
+    avatar: string,
+    username: string
+}
+```
+
 ```json
 {"avatar":"base64String","username":"Andrew"}
 ```
@@ -215,6 +222,22 @@ windowTitle, base64Data
 **Usage:** This will return data similar to Task Manager such as process ram usage, processId, path, the process icon, etc.
 **Required Fields:** key
 
+```typescript
+//returns an array of objects that look like this.
+declare interface TaskInfo {
+    id: number,
+    path: string,
+    icon: string,
+    name: string,
+    cpuUsage: number,
+    ramUsage: number,
+    threads: number,
+    handles: number,
+    ioWriteOperationsPerSec: number,
+    ioReadOperationsPerSec: number
+}
+```
+
 ```json
 {"id":0,"path":"null","icon":"null","name":"_Total","cpuUsage":100,"ramUsage":3877462016,"threads":2428,"handles":91196,"ioWriteOperationsPerSec":191,"ioReadOperationsPerSec":5731}
 ```
@@ -251,6 +274,44 @@ Disabling network resolving to speed this call up for its first run. If you do n
 
 **Usage:** This endpoint will return all of the available data of your system such as CPU/Disk/Memory usage, each cores usage is listed in order from 0 to maxCores.
 **Required Fields:** key
+
+```typescript
+interface SystemInfo {
+    cpuUsage: number[],
+    cpuTemps: number[],
+    totalMemory: number,
+    availableMemory: number,
+    usedMemory: number,
+    runningProceses: number,
+    upTime: number,
+    runningAsAdmin: boolean,
+    drives: DriveInfo[],
+    motherBoard: string,
+    cdRom: string,
+    biosInfo: {
+        biosManufacturer: string,
+        biosSerial: string,
+        biosCaption: string
+    },
+    networkInfo: {
+        totalNetworkInterfaces: number,
+        networkInterfaces: NetInterfaceInfo[],
+        totalBytesReceived: number,
+        totalBytesSent: number
+    }
+}
+
+interface NetInterfaceInfo {
+    Id: string,
+    Name: string,
+    Description: string,
+    NetworkInterfaceType: number,
+    OperationalStatus: number,
+    Speed: number,
+    IsReceiveOnly: boolean,
+    SupportsMulticast: boolean
+}
+```
 
 ```json
 {"cpuUsage":[9.481993,6.41368246,6.30547667,0.09315314],"totalMemory":17126731776,"availableMemory":10091393024,"usedMemory":7035338752,"runningProceses":147,"upTime":294606218,"runningAsAdmin":true,"drives":[{"Name":"C:\\","TotalSize":119007080448,"FreeSpace":1019727872,"IsReady":true,"VolumeLabel":"","DriveFormat":"NTFS","DriveType":"Fixed","RootDirectory":"C:\\"},{"Name":"D:\\","TotalSize":1000202039296,"FreeSpace":269072261120,"IsReady":true,"VolumeLabel":"Storage","DriveFormat":"NTFS","DriveType":"Fixed","RootDirectory":"D:\\"}]}
