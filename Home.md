@@ -22,7 +22,7 @@ function sendCommand() {
 ```
 
 Of course some API request require arguments, which can be sent as such
-
+Args can either be a single string for endpoints that require one argument, or an array of strings for those that require more.
 ```javascript
 function sendCommand() {
     var packet = {
