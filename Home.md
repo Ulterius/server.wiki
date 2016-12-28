@@ -5,6 +5,10 @@ The Ulterius API is made to be as simple and easy-to-use as possible. Please not
 
 This wiki will cover the following, with the objective of documenting how to make a Ulterius client and/or server:
 
-- Understanding the Ulterius ID
-- Understanding the Ulterius Handshake 
+
+- [[Understanding the Handshake|Understanding-the-Handshake]]
+- [[Understanding the Packet Body|Understanding-the-Packet-Body]]
+- [[Understanding the Screen Share Protocol|Understanding-the-Screen-Share-Protocol]]
+- [[Understanding the Terminal Protocol|Understanding-the-Terminal-Protocol]]
+- [[Understanding the Ulterius ID|Understanding-the-Ulterius-Id]]
 - All The Different Endpoints
