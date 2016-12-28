@@ -4,7 +4,7 @@ Encrypted packets have a header and a payload, the header looks like this.
 
 ```
 -----------Header-----------
-Endpoint Name Length (int)
+Endpoint Name Length (int32)
 Endpoint Name Bytes (bytes[])
 Endpoint Encryption Type Bytes (bytes[])
 ----------------------
