@@ -15,7 +15,7 @@ Jpeg Patch (byte[<remaining>])
 ----------
 ```
 
-For example, the web client uses this parse function:
+For example, the web client uses this parse function (using the jDataView library):
 ```typescript
 export function unpackFrameData(data: Uint8Array) {
     let fv = new jDataView(data, 0, data.length, true)
@@ -33,3 +33,21 @@ export function unpackFrameData(data: Uint8Array) {
 }
 ```
 When starting an Ulterius screen share stream these patches will be sent to you in real time. 
+
+You can also request a patch consisting of the entire screen (full frame) by using the `fullframe` endpoint. The full frame response actually comes in a json format instead:
+
+```typescript
+declare interface FrameData {
+    screenBounds: {
+        top: number,
+        bottom: number,
+        left: number,
+        right: number,
+        x: number,
+        y: number,
+        height: number,
+        isEmpty: boolean,
+    },
+    frameData: number[] //byte array; the actual image
+}
+```
