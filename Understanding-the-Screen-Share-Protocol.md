@@ -1,6 +1,6 @@
-The screen share protocol in Ulterius works by looking for difference in individual frames of the desktop. These changes are then sent to the client as patches which can be stitched into the canvas. 
+The screen share protocol in Ulterius works by looking for differences in individual frames of the desktop (think [P-frames](https://en.wikipedia.org/wiki/Video_compression_picture_types)). These changes are then sent to the client as patches which are then stitched into the canvas. 
 
-Screen capture data is packed into the following binary format
+Screen capture data is packed into the following binary format:
 
 ```
 -----Body-----
@@ -32,9 +32,9 @@ export function unpackFrameData(data: Uint8Array) {
     }
 }
 ```
-When starting an Ulterius screen share stream these patches will be sent to you in real time. 
+When starting an Ulterius screen share stream these patches are sent to the client in real time. 
 
-You can also request a patch consisting of the entire screen (full frame) by using the `fullframe` endpoint. The full frame response actually comes in a json format instead:
+You can also request a patch consisting of the entire screen (I-frame) by using the ```fullframe``` endpoint. The full frame response comes in a JSON format instead of binary:
 
 ```typescript
 declare interface FrameData {
