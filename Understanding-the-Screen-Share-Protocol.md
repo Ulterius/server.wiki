@@ -13,5 +13,5 @@ Bounds Left (int)
 Bounds Right (int)
 Jpeg Patch (byte[])
 ----------
-
+```
 When starting an Ulterius screen share stream these patches will be sent to you in real time. 
