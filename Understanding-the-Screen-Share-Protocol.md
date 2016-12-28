@@ -4,14 +4,14 @@ Screen capture data is packed into the following binary format
 
 ```
 -----Body-----
-Guid (byte[])
-Bounds X (int)
-Bounds Y (int)
-Bounds Top (int)
-Bounds Bottom (int)
-Bounds Left (int)
-Bounds Right (int)
-Jpeg Patch (byte[])
+Guid (byte[16])
+Bounds X (int32)
+Bounds Y (int32)
+Bounds Top (int32)
+Bounds Bottom (int32)
+Bounds Left (int32)
+Bounds Right (int32)
+Jpeg Patch (byte[<remaining>])
 ----------
 ```
 When starting an Ulterius screen share stream these patches will be sent to you in real time. 
