@@ -87,4 +87,27 @@ export function isClosedEvent(message: Ti.Message): message is Ti.Closed {
 ```
 As soon as you shake, you'll receive a `SessionStateEvent` with your handshake status and any open terminals and your user ID. 
 
-Then, you
+Then, you can create terminals, send input to them and close them via the following api:
+```typescript
+export let terminalApi = {
+    send(input: string, terminalId: string) {
+        tC.send("TerminalInputRequest", {
+            input,
+            terminalId,
+            correlationId: tC.nextCorrelationId()
+        })
+    },
+    create(terminalType: string) {
+        terminalActions.expectTerminal()
+        tC.send("CreateTerminalRequest", {
+            terminalType, 
+            correlationId: tC.nextCorrelationId()
+        })
+    },
+    close(terminalId: string) {
+        tC.send("CloseTerminalRequest", {
+            terminalId, correlationId: tC.nextCorrelationId()
+        })
+    }
+}
+```
