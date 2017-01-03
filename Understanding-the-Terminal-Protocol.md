@@ -85,7 +85,7 @@ export function isClosedEvent(message: Ti.Message): message is Ti.Closed {
     return message.type == "ClosedTerminalEvent"
 }
 ```
-As soon as you shake, you'll receive a `SessionStateEvent` with your handshake status and any open terminals and your user ID. For the others, I assume that you can likely guess when they'll show up.
+As soon as you shake, you'll receive a `SessionStateEvent` with your handshake status, any open terminals and your user ID. For the others, I assume that you can likely guess when they'll show up.
 
 Then, you can create terminals, send input to them and close them via the following api:
 ```typescript
@@ -98,7 +98,6 @@ export let terminalApi = {
         })
     },
     create(terminalType: string) {
-        terminalActions.expectTerminal()
         tC.send("CreateTerminalRequest", {
             terminalType, 
             correlationId: tC.nextCorrelationId()
@@ -111,3 +110,5 @@ export let terminalApi = {
     }
 }
 ```
+
+The `nextCorrelationId` function is just a closure around an incrementing integer. As with the `synckey`, you can use it to pair requests and responses.
