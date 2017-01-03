@@ -1,6 +1,6 @@
 First, connect with the "terminal" path and perform your AES handshake just as you would with the normal server (this socket does indeed require its own handshake).
 
-Packets for this server (including your initial handshake) have a different structure than the others. This is because it wasn't written by Andrew, but included from an entirely separate project.
+Packets for this server (including your initial handshake) have a different structure than the others.
 
 Here is the function used by the web client to build a packet:
 ```typescript
