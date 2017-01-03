@@ -85,7 +85,7 @@ export function isClosedEvent(message: Ti.Message): message is Ti.Closed {
     return message.type == "ClosedTerminalEvent"
 }
 ```
-As soon as you shake, you'll receive a `SessionStateEvent` with your handshake status and any open terminals and your user ID. 
+As soon as you shake, you'll receive a `SessionStateEvent` with your handshake status and any open terminals and your user ID. For the others, I assume that you can likely guess when they'll show up.
 
 Then, you can create terminals, send input to them and close them via the following api:
 ```typescript
